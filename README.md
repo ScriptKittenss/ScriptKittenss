@@ -34,19 +34,13 @@
 <h3 align="center"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-tools-light.webp" /><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-tools-dark.webp" width="814" alt="Tools" /></picture></h3>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/tools.webp" width="814" alt="C++, C#, C, Python, Java, TypeScript, Vue, Electron, HTML, Git, GitHub, VS Code, reverse engineering" />
+<img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/tools.webp" width="814" alt="C++, C#, C, Python, Java, TypeScript, Vue, Electron, HTML, Git, GitHub, VS Code" />
 </p>
 
 <h3 align="center"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-activity-light.webp" /><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-activity-dark.webp" width="814" alt="Activity" /></picture></h3>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/profile-card.svg" width="700" alt="Profile details" />
-<img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/.github/assets/metrics-stats.svg" width="400" alt="GitHub metrics" /> <img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/.github/assets/metrics-repository.svg" width="400" alt="Repository metrics" />
-<img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/.github/assets/metrics-activity.svg" width="400" alt="Activity calendar" />
-</p>
-
-<p align="center">
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ScriptKittenss&theme=dark" alt="Repos per language" /> <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=ScriptKittenss&theme=dark" alt="Most commit language" />
+<img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/activity.svg" width="814" alt="Contributions, streak, merged pull requests and languages, updated daily" />
 </p>
 
 <h3 align="center"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-contact-light.webp" /><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-contact-dark.webp" width="814" alt="Contact" /></picture></h3>
