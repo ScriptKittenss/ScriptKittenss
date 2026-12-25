@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/counter-staggered.svg" width="260" alt="Profile views" />
+<img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/counter-staggered.svg" width="480" alt="Profile views" />
 </p>
 
 <h3 align="center"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-about-light.webp?v=3" /><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-about-dark.webp?v=3" width="814" alt="About" /></picture></h3>
