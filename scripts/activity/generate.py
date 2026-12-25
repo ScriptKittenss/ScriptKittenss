@@ -22,6 +22,7 @@ OUT = HERE.parents[1] / "assets/readme/activity.svg"
 USER = os.environ.get("ACTIVITY_USER", "ScriptKittenss")
 CREAM, INK, TEAL, YELLOW, RED, PALE = "#f1e2b6", "#15181c", "#2f9db4", "#ecbd12", "#c33d2e", "#fff6dc"
 W, GAP, DAYS = 800, 6, 90
+MARKUP = {"HTML", "CSS", "SCSS"}  # page markup outweighs real code by file size
 
 QUERY = """query($u:String!){user(login:$u){
   followers{totalCount}
@@ -136,7 +137,8 @@ def main():
     for repo in user["repositories"]["nodes"]:
         if repo["name"].lower() != USER.lower():
             for edge in repo["languages"]["edges"]:
-                sizes[edge["node"]["name"]] += edge["size"]
+                if edge["node"]["name"] not in MARKUP:
+                    sizes[edge["node"]["name"]] += edge["size"]
     legend = ""
     if sizes:
         h, whole = 142, sum(sizes.values())
@@ -145,7 +147,7 @@ def main():
         if rest > 0.0005:
             shares.append(("Other", rest))
         art.append(panel(0, y, W, h, INK))
-        art.append(small.draw("Languages in my public repos", 30, y + 36, 19, PALE))
+        art.append(small.draw("Programming languages in my public repos", 30, y + 36, 19, PALE))
         x, column = 30, (W - 60) / len(shares)
         for i, ((name, share), fill) in enumerate(zip(shares, (TEAL, YELLOW, RED, CREAM, "#7fc4d1", "#8b8674"))):
             wide = share * (W - 60)
