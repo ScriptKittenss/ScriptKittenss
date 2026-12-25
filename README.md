@@ -13,10 +13,10 @@
 <h3>Hey,&nbsp;I'm&nbsp;1shot</h3>
 <p>Lead developer and co-founder of <b>Script Kittens</b> and <b>Varino.Net</b>. I build licensing and auth platforms, reseller portals and desktop clients.</p>
 <p>
-<b>Main project:</b> <a href="https://github.com/ScriptKittenss/CatCrypt">CatCrypt</a>, licensing with C++, C# and Python SDKs<br />
+<b>Main project:</b> <a href="https://github.com/ScriptKittenss/CatCrypt">CatCrypt</a>, licensing and auth<br />
 <b>Working on:</b> AI model APIs<br />
 <b>Teaching:</b> reverse engineering on <a href="https://www.youtube.com/@1shot1moanz">YouTube</a><br />
-<b>Open source:</b> two fixes merged into <a href="https://github.com/horsicq/Detect-It-Easy">Detect It Easy</a>
+<b>Open source:</b> merged fixes in <a href="https://github.com/horsicq/Detect-It-Easy">Detect It Easy</a>
 </p>
 <br clear="all" />
 </dd></dl>
