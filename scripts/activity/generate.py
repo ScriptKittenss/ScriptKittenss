@@ -22,7 +22,6 @@ OUT = HERE.parents[1] / "assets/readme/activity.svg"
 USER = os.environ.get("ACTIVITY_USER", "ScriptKittenss")
 CREAM, INK, TEAL, YELLOW, RED, PALE = "#f1e2b6", "#15181c", "#2f9db4", "#ecbd12", "#c33d2e", "#fff6dc"
 W, GAP, DAYS = 800, 6, 90
-MARKUP = {"HTML", "CSS", "SCSS"}  # page markup outweighs real code by file size
 
 QUERY = """query($u:String!){user(login:$u){
   followers{totalCount}
@@ -30,8 +29,6 @@ QUERY = """query($u:String!){user(login:$u){
   contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}
     commitContributionsByRepository(maxRepositories:100){repository{nameWithOwner}
       contributions(first:100,orderBy:{field:OCCURRED_AT,direction:DESC}){nodes{occurredAt commitCount}}}}
-  repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){nodes{name
-    languages(first:20,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}
 }}"""
 
 
@@ -137,40 +134,13 @@ def main():
         art += [panel(round(x, 2), y, round(w, 2), h, fill), big.draw(value, x + 20, y + 62, 40, colour), small.draw(label, x + 21, y + 90, 15, colour)]
     y += h + GAP
 
-    # Languages, by amount of code in public repositories
-    sizes = Counter()
-    for repo in user["repositories"]["nodes"]:
-        if repo["name"].lower() != USER.lower():
-            for edge in repo["languages"]["edges"]:
-                if edge["node"]["name"] not in MARKUP:
-                    sizes[edge["node"]["name"]] += edge["size"]
-    legend = ""
-    if sizes:
-        h, whole = 142, sum(sizes.values())
-        shares = [(n, s / whole) for n, s in sizes.most_common(5)]
-        rest = 1 - sum(s for _, s in shares)
-        if rest > 0.0005:
-            shares.append(("Other", rest))
-        art.append(panel(0, y, W, h, INK))
-        art.append(small.draw("Programming languages in my public repos", 30, y + 36, 19, PALE))
-        x, column = 30, (W - 60) / len(shares)
-        for i, ((name, share), fill) in enumerate(zip(shares, (TEAL, YELLOW, RED, CREAM, "#7fc4d1", "#8b8674"))):
-            wide = share * (W - 60)
-            art.append(f'<rect x="{x:.1f}" y="{y + 54}" width="{max(wide - 2, 1):.1f}" height="26" fill="{fill}"/>')
-            x += wide
-            at = 30 + i * column
-            percent = f"{share * 100:.0f}%" if share >= 0.01 else "<1%"
-            art += [f'<rect x="{at:.1f}" y="{y + 101}" width="13" height="13" fill="{fill}"/>', small.draw(name, at + 20, y + 113, 15, PALE), small.draw(percent, at + 20, y + 131, 14, "#b9b3a0")]
-        legend = " Top languages: " + ", ".join(n for n, _ in shares if n != "Other") + "."
-        y += h + GAP
-
     tile = lambda n: "data:image/png;base64," + base64.b64encode((HERE / f"grain-{n}.png").read_bytes()).decode()
-    label = f"{merged} pull requests merged, {outside} in other people's projects. {total} contributions in the last year, not counting this profile repo. Best day: {best[1]} on {day_label(best[0])}.{legend}"
+    label = f"{merged} pull requests merged, {outside} in other people's projects. {total} contributions in the last year, not counting this profile repo. Best day: {best[1]} on {day_label(best[0])}."
     full = y - GAP
     OUT.write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{full}" viewBox="0 0 {W} {full}" role="img"><title>{escape(label)}</title>'
         '<defs><pattern id="grain" width="420" height="260" patternUnits="userSpaceOnUse">'
-        f'<image width="420" height="260" href="{tile("light")}"/><image x="0" width="420" height="260" href="{tile("dark")}"/></pattern></defs>'
+        f'<image opacity=".6" width="420" height="260" href="{tile("light")}"/><image opacity=".6" width="420" height="260" href="{tile("dark")}"/></pattern></defs>'
         + "".join(art) + "</svg>\n",
         encoding="utf-8",
     )
