@@ -9,10 +9,15 @@
 <h3 align="center"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-about-light.webp?v=3" /><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-about-dark.webp?v=3" width="814" alt="About" /></picture></h3>
 
 <dl><dd>
-<img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/about-portrait.webp?v=3" align="left" width="200" alt="1shot" />
-<h3>I'm&nbsp;1shot,&nbsp;lead&nbsp;developer and co-founder of Script Kittens and Varino.Net.</h3>
-<p>I build licensing and auth platforms, reseller portals and desktop clients. My main project is <a href="https://github.com/ScriptKittenss/CatCrypt"><b>CatCrypt</b></a>, a licensing backend with SDKs for C++, C# and Python.</p>
-<p>Right now I'm working on AI model APIs. I also teach reverse engineering on <a href="https://www.youtube.com/@1shot1moanz"><b>YouTube</b></a> and fix bugs in open source tools like <a href="https://github.com/horsicq/Detect-It-Easy"><b>Detect It Easy</b></a>.</p>
+<img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/about-portrait.webp?v=3" align="left" width="220" alt="1shot" />
+<h3>Hey,&nbsp;I'm&nbsp;1shot</h3>
+<p>Lead developer and co-founder of <b>Script Kittens</b> and <b>Varino.Net</b>. I build licensing and auth platforms, reseller portals and desktop clients.</p>
+<p>
+<b>Main project:</b> <a href="https://github.com/ScriptKittenss/CatCrypt">CatCrypt</a>, licensing with C++, C# and Python SDKs<br />
+<b>Working on:</b> AI model APIs<br />
+<b>Teaching:</b> reverse engineering on <a href="https://www.youtube.com/@1shot1moanz">YouTube</a><br />
+<b>Open source:</b> two fixes merged into <a href="https://github.com/horsicq/Detect-It-Easy">Detect It Easy</a>
+</p>
 <br clear="all" />
 </dd></dl>
 
