@@ -40,7 +40,7 @@
 <h3 align="center"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-activity-light.webp" /><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-activity-dark.webp" width="814" alt="Activity" /></picture></h3>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/activity.svg" width="814" alt="Contributions, streak, merged pull requests and languages, updated daily" />
+<img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/activity.svg" width="814" alt="Merged pull requests, contributions and languages, updated daily" />
 </p>
 
 <h3 align="center"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-contact-light.webp" /><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-contact-dark.webp" width="814" alt="Contact" /></picture></h3>

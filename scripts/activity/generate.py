@@ -26,9 +26,10 @@ MARKUP = {"HTML", "CSS", "SCSS"}  # page markup outweighs real code by file size
 
 QUERY = """query($u:String!){user(login:$u){
   followers{totalCount}
-  pullRequests(states:MERGED){totalCount}
-  contributionsCollection{contributionCalendar{totalContributions
-    weeks{contributionDays{date contributionCount}}}}
+  pullRequests(states:MERGED,first:100){totalCount nodes{repository{owner{login}}}}
+  contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}
+    commitContributionsByRepository(maxRepositories:100){repository{nameWithOwner}
+      contributions(first:100,orderBy:{field:OCCURRED_AT,direction:DESC}){nodes{occurredAt commitCount}}}}
   repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){nodes{name
     languages(first:20,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}
 }}"""
@@ -76,32 +77,37 @@ def panel(x, y, w, h, fill):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}"/><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#grain)"/>'
 
 
-def streak(counts):
-    if counts and counts[-1] == 0:  # today may simply not have started yet
-        counts = counts[:-1]
-    run = 0
-    for count in reversed(counts):
-        if not count:
-            break
-        run += 1
-    return run
-
-
 def main():
     user = fetch()
-    calendar = user["contributionsCollection"]["contributionCalendar"]
-    days = [(date.fromisoformat(d["date"]), d["contributionCount"]) for w in calendar["weeks"] for d in w["contributionDays"]]
+    contributions = user["contributionsCollection"]
+    # Commits here are mostly automatic (counter, graphs), so they are left out.
+    automatic, worked_on = Counter(), 0
+    for repo in contributions["commitContributionsByRepository"]:
+        if repo["repository"]["nameWithOwner"].lower() == f"{USER}/{USER}".lower():
+            for item in repo["contributions"]["nodes"]:
+                automatic[item["occurredAt"][:10]] += item["commitCount"]
+        else:
+            worked_on += 1
+    days = [
+        (date.fromisoformat(d["date"]), max(0, d["contributionCount"] - automatic[d["date"]]))
+        for w in contributions["contributionCalendar"]["weeks"]
+        for d in w["contributionDays"]
+    ]
     big, small, art = Font("display"), Font("text"), []
 
-    # Contributions, with a bar for each recent day
+    merged = user["pullRequests"]["totalCount"]
+    outside = sum(n["repository"]["owner"]["login"].lower() != USER.lower() for n in user["pullRequests"]["nodes"])
+    total = f"{sum(c for _, c in days):,}"
+
+    # Merged pull requests, then a bar for each recent day
     height = 300
     recent, best = days[-DAYS:], max(days, key=lambda d: d[1])
     art.append(panel(0, 0, W, height, CREAM))
-    total = f"{calendar['totalContributions']:,}"
-    art.append(big.draw(total, 30, 76, 54, INK))
-    art.append(small.draw("contributions in the last year", 32, 106, 19, INK))
-    art.append(small.draw(f"Per day, last {DAYS} days", W - 30, 52, 19, RED, "end"))
-    art.append(small.draw(f"Updated {day_label(days[-1][0])}, {days[-1][0].year}", W - 30, 76, 15, INK, "end"))
+    art.append(big.draw(f"{merged:,} pull request{'s' * (merged != 1)}", 30, 66, 36, INK))
+    art.append(small.draw("merged, " + (f"{outside} of them in other people's projects" if outside else "in my own projects"), 32, 96, 19, INK))
+    art.append(small.draw(f"Contributions per day, last {DAYS} days", W - 30, 50, 16, RED, "end"))
+    art.append(small.draw(f"Updated {day_label(days[-1][0])}, {days[-1][0].year}", W - 30, 73, 14, INK, "end"))
+    art.append(small.draw("Not counting this profile repo", W - 30, 94, 14, INK, "end"))
     left, right, base, room = 62, W - 30, height - 42, 112
     top = max(c for _, c in recent) or 1
     step = next(s for m in (1, 10, 100, 1000) for s in (m, 2 * m, 5 * m) if top / s <= 3)
@@ -119,17 +125,16 @@ def main():
             art.append(small.draw(f"{day:%b}", x, base + 24, 15, INK))
 
     # Headline numbers
-    y, h, w = height + GAP, 116, (W - 3 * GAP) / 4
-    run = streak([c for _, c in days])
+    y, h, w = height + GAP, 112, (W - 3 * GAP) / 4
     tiles = [
-        (f"{run}", "day streak", TEAL, PALE),
+        (total, "contributions, 1 year", TEAL, PALE),
         (f"{best[1]}", f"best day, {day_label(best[0])}", RED, PALE),
-        (f"{user['pullRequests']['totalCount']:,}", "pull requests merged", YELLOW, INK),
+        (f"{worked_on}", "public repos worked on", YELLOW, INK),
         (f"{user['followers']['totalCount']:,}", "followers", INK, PALE),
     ]
     for i, (value, label, fill, colour) in enumerate(tiles):
         x = i * (w + GAP)
-        art += [panel(round(x, 2), y, round(w, 2), h, fill), big.draw(value, x + 20, y + 62, 40, colour), small.draw(label, x + 21, y + 92, 16, colour)]
+        art += [panel(round(x, 2), y, round(w, 2), h, fill), big.draw(value, x + 20, y + 62, 40, colour), small.draw(label, x + 21, y + 90, 15, colour)]
     y += h + GAP
 
     # Languages, by amount of code in public repositories
@@ -160,7 +165,7 @@ def main():
         y += h + GAP
 
     tile = lambda n: "data:image/png;base64," + base64.b64encode((HERE / f"grain-{n}.png").read_bytes()).decode()
-    label = f"{total} contributions in the last year. {run} day streak. Best day: {best[1]} on {day_label(best[0])}.{legend}"
+    label = f"{merged} pull requests merged, {outside} in other people's projects. {total} contributions in the last year, not counting this profile repo. Best day: {best[1]} on {day_label(best[0])}.{legend}"
     full = y - GAP
     OUT.write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{full}" viewBox="0 0 {W} {full}" role="img"><title>{escape(label)}</title>'
