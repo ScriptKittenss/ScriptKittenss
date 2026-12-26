@@ -16,18 +16,15 @@
 <b>Main project:</b> <a href="https://github.com/ScriptKittenss/CatCrypt">CatCrypt</a>, licensing and auth<br />
 <b>Working on:</b> AI model APIs<br />
 <b>Teaching:</b> reverse engineering on <a href="https://www.youtube.com/@1shot1moanz">YouTube</a><br />
-<b>Open source:</b> merged fixes in <a href="https://github.com/horsicq/Detect-It-Easy">Detect It Easy</a>
+<b>Open source:</b> <!-- fixes -->11 fixes merged in 5 projects<!-- /fixes -->
 </p>
 <br clear="all" />
 </dd></dl>
 
 <h3 align="center"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-open-source-light.webp?v=3" /><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-open-source-dark.webp?v=3" width="814" alt="Open source" /></picture></h3>
 
-<p align="center">
-<a href="https://github.com/horsicq/Detect-It-Easy"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/oss-die.webp?v=3" width="814" alt="Detect It Easy: two merged pull requests" /></a>
-<a href="https://github.com/horsicq/Detect-It-Easy/pull/455"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/oss-pr-455.webp?v=3" width="407" alt="#455 Fix wrong GLIBC version on ELF files" /></a><a href="https://github.com/horsicq/Detect-It-Easy/pull/454"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/oss-pr-454.webp?v=3" width="407" alt="#454 Fix TinyCC false positives on GCC and Clang ELF files" /></a>
-<a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3AScriptKittenss+-user%3AScriptKittenss&type=pullrequests"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/oss-all.webp?v=3" width="814" alt="All my merged pull requests in other projects" /></a>
-</p>
+<!-- open-source:start -->
+<!-- open-source:end -->
 
 <h3 align="center"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-projects-light.webp?v=3" /><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-projects-dark.webp?v=3" width="814" alt="Projects" /></picture></h3>
 
