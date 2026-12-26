@@ -91,7 +91,7 @@ def short(count):
 
 
 def plural(count, word):
-    return f"{count} {word}" + ("" if count == 1 else "es" if word == "fix" else "s")
+    return f"{count} {word}" + ("" if count == 1 else "es" if word.endswith("fix") else "s")
 
 
 def clean(title):
