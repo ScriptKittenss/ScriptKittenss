@@ -11,12 +11,14 @@
 <dl><dd>
 <img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/about-portrait.webp?v=3" align="left" width="220" alt="1shot" />
 <h3>Hey,&nbsp;I'm&nbsp;1shot</h3>
-<p>Reverse engineer, lead developer and co-founder of <b>Script Kittens</b> and <b>Varino.Net</b>. I build what decides who gets into your software: logins, license keys, reseller portals and desktop clients.</p>
+<p>I take software apart to see how it works, then build my own.<br />Lead developer and co-founder of <b>Script Kittens</b> and <b>Varino.Net</b>.</p>
 <p>
-<b>Main project:</b> <a href="https://catcrypt.cv">CatCrypt</a>, now complete. Login and licensing for desktop and Android apps, with accounts locked to one device<br />
-<b>Open source:</b> <!-- fixes -->22 fixes merged in 9 projects<!-- /fixes -->, including Detect-It-Easy, ImageMagick and JPEXS<br />
-<b>Teaching:</b> reverse engineering on <a href="https://www.youtube.com/@1shot1moanz">YouTube</a>, with 1k+ people on <a href="https://discord.gg/AqkdsPMU7M">Discord</a><br />
-<b>Working on:</b> AI model APIs
+<b><a href="https://script-kittens.com">Script Kittens</a>:</b> Free Fire panels for PC, C++ courses and a 3D website<br />
+<b><a href="https://catcrypt.cv">CatCrypt</a>:</b> logins, license keys and device locks for your software<br />
+<b>Open source:</b> <!-- fixes -->22 fixes merged in 9 projects<!-- /fixes -->, including ImageMagick and JPEXS<br />
+<b>Teaching:</b> reverse engineering on <a href="https://www.youtube.com/@1shot1moanz">YouTube</a>, with 1k+ people on <a href="https://discord.gg/wYZeuJQNCy">Discord</a><br />
+<b>Working on:</b> AI model APIs<br />
+<b>For hire:</b> want a website like <a href="https://github.com/ScriptKittenss/Script-Kittens-3D-Website">mine</a>? Message me on <a href="https://discord.gg/wYZeuJQNCy">Discord</a>
 </p>
 <br clear="all" />
 </dd></dl>
@@ -35,6 +37,7 @@
 <h3 align="center"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-projects-light.webp?v=3" /><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/title-projects-dark.webp?v=3" width="814" alt="Projects" /></picture></h3>
 
 <p align="center">
+<a href="https://script-kittens.com"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/project-script-kittens.webp?v=1" width="814" alt="Script Kittens: game panels, C++ courses and a 3D website you scroll through. Open script-kittens.com" /></a>
 <a href="https://github.com/ScriptKittenss/CatCrypt"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/project-catcrypt.webp?v=3" width="407" alt="CatCrypt: licensing and auth backend" /></a><a href="https://github.com/ScriptKittenss/Discord-Quest-Completer"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/project-quest-completer.webp?v=3" width="407" alt="Discord Quest Completer" /></a>
 <a href="https://github.com/ScriptKittenss/Script-Kittens-AOTBST"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/project-aotbst.webp?v=3" width="407" alt="AOTBST: hypervisor bridge DLL" /></a><a href="https://github.com/ScriptKittenss/Linux-Corporation"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/project-linux-corporation.webp?v=3" width="407" alt="Linux Corporation: AI tools storefront" /></a>
 </p>
@@ -55,5 +58,5 @@
 
 <p align="center">
 <a href="https://script-kittens.com"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/site-main.webp?v=3" width="407" alt="script-kittens.com" /></a><a href="https://auth.script-kittens.com"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/site-auth.webp?v=3" width="407" alt="auth.script-kittens.com" /></a>
-<a href="https://discord.gg/AqkdsPMU7M"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/social-discord.webp?v=3" width="163" alt="Discord" /></a><a href="https://www.youtube.com/@1shot1moanz"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/social-youtube.webp?v=3" width="163" alt="YouTube" /></a><a href="https://www.instagram.com/fegrial"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/social-instagram.webp?v=3" width="163" alt="Instagram" /></a><a href="https://www.facebook.com/ScriptKittens"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/social-facebook.webp?v=3" width="163" alt="Facebook" /></a><a href="mailto:alfurqanimran@gmail.com"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/social-gmail.webp?v=3" width="162" alt="Email" /></a>
+<a href="https://discord.gg/wYZeuJQNCy"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/social-discord.webp?v=3" width="163" alt="Discord" /></a><a href="https://www.youtube.com/@1shot1moanz"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/social-youtube.webp?v=3" width="163" alt="YouTube" /></a><a href="https://www.instagram.com/fegrial"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/social-instagram.webp?v=3" width="163" alt="Instagram" /></a><a href="https://www.facebook.com/ScriptKittens"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/social-facebook.webp?v=3" width="163" alt="Facebook" /></a><a href="mailto:alfurqanimran@gmail.com"><img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/social-gmail.webp?v=3" width="162" alt="Email" /></a>
 </p>
