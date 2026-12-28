@@ -11,12 +11,12 @@
 <dl><dd>
 <img src="https://raw.githubusercontent.com/ScriptKittenss/ScriptKittenss/main/assets/readme/about-portrait.webp?v=3" align="left" width="220" alt="1shot" />
 <h3>Hey,&nbsp;I'm&nbsp;1shot</h3>
-<p>Lead developer and co-founder of <b>Script Kittens</b> and <b>Varino.Net</b>. I build licensing and auth platforms, reseller portals and desktop clients.</p>
+<p>Reverse engineer, lead developer and co-founder of <b>Script Kittens</b> and <b>Varino.Net</b>. I build what decides who gets into your software: logins, license keys, reseller portals and desktop clients.</p>
 <p>
-<b>Main project:</b> <a href="https://github.com/ScriptKittenss/CatCrypt">CatCrypt</a>, licensing and auth<br />
-<b>Working on:</b> AI model APIs<br />
-<b>Teaching:</b> reverse engineering on <a href="https://www.youtube.com/@1shot1moanz">YouTube</a><br />
-<b>Open source:</b> <!-- fixes -->20 fixes merged in 9 projects<!-- /fixes -->
+<b>Main project:</b> <a href="https://catcrypt.cv">CatCrypt</a>, now complete. Login and licensing for desktop and Android apps, with accounts locked to one device<br />
+<b>Open source:</b> <!-- fixes -->22 fixes merged in 9 projects<!-- /fixes -->, including Detect-It-Easy, ImageMagick and JPEXS<br />
+<b>Teaching:</b> reverse engineering on <a href="https://www.youtube.com/@1shot1moanz">YouTube</a>, with 1k+ people on <a href="https://discord.gg/AqkdsPMU7M">Discord</a><br />
+<b>Working on:</b> AI model APIs
 </p>
 <br clear="all" />
 </dd></dl>
