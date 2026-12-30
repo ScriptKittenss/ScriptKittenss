@@ -34,18 +34,45 @@ QUERY = """query($q:String!){search(query:$q,type:ISSUE,first:100){issueCount no
 def fetch():
     if os.environ.get("OSS_DATA"):
         reply = json.loads(Path(os.environ["OSS_DATA"]).read_text())
-    else:
-        request = urllib.request.Request(
-            "https://api.github.com/graphql",
-            json.dumps({"query": QUERY, "variables": {"q": SEARCH}}).encode(),
-            {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "User-Agent": USER},
-        )
+        found = (reply.get("data") or {}).get("search")
+        if reply.get("errors") or not found or not found["nodes"]:
+            sys.exit(f"No pull requests returned, leaving the README as it is: {reply.get('errors')}")
+        return found
+    # REST search without a token: the Actions GITHUB_TOKEN is scoped to this
+    # repo and its GraphQL search undercounts PRs merged elsewhere (41 vs 57
+    # on 2026-12-30). Public search needs no auth.
+    import urllib.parse
+    nodes, total, stars = [], 0, {}
+    for page in (1, 2):
+        url = ("https://api.github.com/search/issues?per_page=100&page=%d&q=%s"
+               % (page, urllib.parse.quote(SEARCH)))
+        request = urllib.request.Request(url, headers={"User-Agent": USER})
         with urllib.request.urlopen(request, timeout=60) as response:
             reply = json.load(response)
-    found = (reply.get("data") or {}).get("search")
-    if reply.get("errors") or not found or not found["nodes"]:
-        sys.exit(f"No pull requests returned, leaving the README as it is: {reply.get('errors')}")
-    return found
+        total = reply["total_count"]
+        for item in reply["items"]:
+            owner_repo = item["repository_url"].split("/repos/")[1]
+            if owner_repo not in stars:
+                req = urllib.request.Request(
+                    f"https://api.github.com/repos/{owner_repo}",
+                    headers={"User-Agent": USER})
+                try:
+                    with urllib.request.urlopen(req, timeout=30) as response:
+                        stars[owner_repo] = json.load(response)["stargazers_count"]
+                except Exception:
+                    stars[owner_repo] = 0
+            nodes.append({
+                "title": item["title"],
+                "mergedAt": (item.get("pull_request") or {}).get("merged_at") or item["updated_at"],
+                "repository": {"name": owner_repo.split("/")[1],
+                               "nameWithOwner": owner_repo,
+                               "stargazerCount": stars[owner_repo]},
+            })
+        if len(nodes) >= total:
+            break
+    if not nodes:
+        sys.exit("No pull requests returned, leaving the README as it is")
+    return {"issueCount": total, "nodes": nodes}
 
 
 class Font:
