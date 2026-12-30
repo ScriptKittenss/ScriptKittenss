@@ -17,7 +17,8 @@
 <b><a href="https://catcrypt.cv">CatCrypt</a>:</b> logins, license keys and device locks for your software<br />
 <b>Open source:</b> <!-- fixes -->32 fixes merged in 13 projects<!-- /fixes -->, including ImageMagick and JPEXS<br />
 <b>Teaching:</b> reverse engineering on <a href="https://www.youtube.com/@1shot1moanz">YouTube</a>, with 1k+ people on <a href="https://discord.gg/wYZeuJQNCy">Discord</a><br />
-<b>Working on:</b> AI model APIs<br />
+<b>Working on:</b> Open Cheats, a home for open-source game tooling and ImGui menus<br />
+<b>Contributors welcome:</b> <a href="https://github.com/ScriptKittenss/Discord-Quest-Completer/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">good first issues</a> are open on Quest Completer<br />
 <b>For hire:</b> want a website like <a href="https://github.com/ScriptKittenss/Script-Kittens-3D-Website">mine</a>? Message me on <a href="https://discord.gg/wYZeuJQNCy">Discord</a>
 </p>
 <br clear="all" />
