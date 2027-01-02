@@ -26,7 +26,7 @@ CREAM, INK, TEAL, YELLOW, RED, PALE = "#f1e2b6", "#15181c", "#2f9db4", "#ecbd12"
 COLOURS = [(TEAL, PALE), (RED, PALE), (YELLOW, INK), (INK, PALE), (CREAM, INK), (TEAL, PALE)]
 MOST = 6  # projects shown; the header links to the full list
 
-SEARCH = f"is:pr is:merged author:{USER} -user:{USER} sort:updated-desc"
+SEARCH = f"is:pr is:merged author:{USER} -user:{USER} -org:Script-Kittens sort:updated-desc"
 QUERY = """query($q:String!){search(query:$q,type:ISSUE,first:100){issueCount nodes{... on PullRequest{
   title mergedAt repository{name nameWithOwner stargazerCount}}}}}"""
 
@@ -181,7 +181,7 @@ def main():
         url = f"https://github.com/{project['nameWithOwner']}/pulls?q=is%3Apr+is%3Amerged+author%3A{USER}"
         return f'<a href="{url}"><img src="{RAW}/{slug}.svg" width="{round(full * 1.0175)}" alt="{escape(label, quote=True)}" /></a>'
 
-    everything = f"https://github.com/search?q=is%3Apr+is%3Amerged+author%3A{USER}+-user%3A{USER}&amp;type=pullrequests"
+    everything = f"https://github.com/search?q=is%3Apr+is%3Amerged+author%3A{USER}+-user%3A{USER}+-org%3AScript-Kittens&amp;type=pullrequests"
     rows = [f'<a href="{everything}"><img src="{RAW}/header.svg" width="814" alt="{summary}. See all of them on GitHub" /></a>']
     items = list(enumerate(ranked))
     if len(items) % 2:
